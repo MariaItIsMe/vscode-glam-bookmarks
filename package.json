@@ -1,0 +1,87 @@
+{
+  "name": "vscode-bookmarks-glam",
+  "displayName": "Glam Bookmarks Panel",
+  "description": "Colorful bookmarks panel in Activity Bar with glamorous code highlights.",
+  "version": "0.0.1",
+  "publisher": "student-maria",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:bookmarksView",
+    "onCommand:glamBookmarks.add",
+    "onCommand:glamBookmarks.removeAtCursor",
+    "onCommand:glamBookmarks.open",
+    "onCommand:glamBookmarks.clearAll"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "bookmarksContainer",
+          "title": "Bookmarks",
+          "icon": "resources/bookmarks.svg"
+        }
+      ]
+    },
+    "views": {
+      "bookmarksContainer": [
+        {
+          "id": "bookmarksView",
+          "name": "Bookmarks"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "glamBookmarks.add",
+        "title": "Glam Bookmarks: Add bookmark"
+      },
+      {
+        "command": "glamBookmarks.removeAtCursor",
+        "title": "Glam Bookmarks: Remove bookmark at cursor"
+      },
+      {
+        "command": "glamBookmarks.open",
+        "title": "Glam Bookmarks: Open bookmark"
+      },
+      {
+        "command": "glamBookmarks.clearAll",
+        "title": "Glam Bookmarks: Clear all bookmarks"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "glamBookmarks.add",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "glamBookmarks.removeAtCursor",
+        "key": "ctrl+alt+shift+b",
+        "mac": "cmd+alt+shift+b",
+        "when": "editorTextFocus"
+      }
+    ],
+    "viewsWelcome": [
+      {
+        "view": "bookmarksView",
+        "contents": "No bookmarks yet.\\n\\n- Add bookmark: **Ctrl+Alt+B** (macOS: **Cmd+Alt+B**)\\n- Remove bookmark at cursor: **Ctrl+Alt+Shift+B** (macOS: **Cmd+Alt+Shift+B**)"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}
